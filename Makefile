@@ -103,11 +103,11 @@ clean:
 generate:
 	@echo "Starting Compilation => Platform:$(OS) Compiler:$(CC)/$(CCPP) Config:$(config)"
 	@echo Making Folders
-	@if not exist "$(TARGET_DIR)" mkdir "$(TARGET_DIR)"
-    @if not exist "$(OBJ_DIR)" mkdir "$(OBJ_DIR)"
-    @if not exist "$(CONTENT_PATH)" mkdir "$(CONTENT_PATH)"
-    @if not exist "$(CONFIG_PATH)" mkdir "$(CONFIG_PATH)"
-    @if not exist "$(CODE)/$(INCLUDE_PATH)" mkdir "$(CODE)/$(INCLUDE_PATH)"
+	@mkdir -p $(TARGET_DIR)
+	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(CONTENT_PATH)
+	@mkdir -p $(CONFIG_PATH)
+	@mkdir -p $(CODE)/$(INCLUDE_PATH)
 
 $(GAME_NAME): $(OBJ) $(OBJ_CPP)
 	@$(CCPP) $(OBJ) $(OBJ_CPP) $(DEFINES) $(CPPFLAGS) $(INCLUDE) $(LIBS)   -o $(TARGET_DIR)/$(GAME_NAME)$(EXTENCION)
