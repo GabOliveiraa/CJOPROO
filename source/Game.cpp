@@ -112,6 +112,7 @@ void Game::run() {
 
     // Carrega os sprites depois que a janela foi criada
     map.loadAssets();
+    player.loadAssets();
 
     SetTargetFPS(60);
 
@@ -122,6 +123,7 @@ void Game::run() {
     }
 
     // Libera os sprites antes de fechar a janela
+    player.unloadAssets();
     map.unloadAssets();
 
     CloseWindow();

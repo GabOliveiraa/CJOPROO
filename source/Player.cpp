@@ -7,6 +7,38 @@ Player::Player() {
     speed = 250.0f;
     width = 60.0f;
     height = 40.0f;
+
+    // A van começa apontando para cima
+    direction = Direction::UP;
+
+    // A textura será carregada depois que a janela for criada
+    vanTexture = {};
+
+    // Parte do spritesheet onde está a van branca
+    vanSource = {
+        366.0f,
+        226.0f,
+        55.0f,
+        103.0f
+    };
+}
+
+void Player::loadAssets() {
+    // Carrega o spritesheet com os veículos
+    vanTexture = LoadTexture(
+        "content/car/bk_cars1.a.png"
+    );
+
+    // Mantém os pixels da imagem sem suavização
+    SetTextureFilter(
+        vanTexture,
+        TEXTURE_FILTER_POINT
+    );
+}
+
+void Player::unloadAssets() {
+    // Libera a textura quando o jogo é fechado
+    UnloadTexture(vanTexture);
 }
 
 void Player::update(const Map& map) {
@@ -18,6 +50,8 @@ void Player::update(const Map& map) {
     float movement = speed * deltaTime;
 
     if (IsKeyDown(KEY_A)) {
+        direction = Direction::LEFT;
+
         position.x -= movement;
 
         // Cria uma área invisível do tamanho da van para usar na colisão
@@ -35,6 +69,8 @@ void Player::update(const Map& map) {
     }
 
     if (IsKeyDown(KEY_D)) {
+        direction = Direction::RIGHT;
+
         position.x += movement;
 
         Rectangle bounds = {
@@ -50,6 +86,8 @@ void Player::update(const Map& map) {
     }
 
     if (IsKeyDown(KEY_W)) {
+        direction = Direction::UP;
+
         position.y -= movement;
 
         Rectangle bounds = {
@@ -65,6 +103,8 @@ void Player::update(const Map& map) {
     }
 
     if (IsKeyDown(KEY_S)) {
+        direction = Direction::DOWN;
+
         position.y += movement;
 
         Rectangle bounds = {
@@ -98,19 +138,49 @@ void Player::update(const Map& map) {
 }
 
 void Player::draw() {
-    // Desenha o jogador na posição atual
-    DrawRectangle(
-        (int)position.x,
-        (int)position.y,
-        (int)width,
-        (int)height,
-        BLUE
+    float rotation = 0.0f;
+
+    // Escolhe a rotação usando a última direção da van
+    if (direction == Direction::RIGHT) {
+        rotation = 90.0f;
+    } else if (direction == Direction::DOWN) {
+        rotation = 180.0f;
+    } else if (direction == Direction::LEFT) {
+        rotation = 270.0f;
+    }
+
+    Vector2 center = getCenter();
+
+    // Tamanho usado apenas para desenhar a van
+    Rectangle destination = {
+        center.x,
+        center.y,
+        40.0f,
+        72.0f
+    };
+
+    // Faz a rotação acontecer pelo centro da imagem
+    Vector2 origin = {
+        destination.width / 2.0f,
+        destination.height / 2.0f
+    };
+
+    DrawTexturePro(
+        vanTexture,
+        vanSource,
+        destination,
+        origin,
+        rotation,
+        WHITE
     );
 }
 
 void Player::reset() {
     // Volta a van para a posição inicial quando uma nova partida começa
     position = {610.0f, 340.0f};
+
+    // Volta a apontar para cima
+    direction = Direction::UP;
 }
 
 Vector2 Player::getCenter() const {

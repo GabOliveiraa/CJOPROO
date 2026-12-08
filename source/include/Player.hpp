@@ -8,6 +8,14 @@ class Map;
 
 class Player {
 private:
+    // Direções que a van pode ficar apontada
+    enum class Direction {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT
+    };
+
     // Guarda a posição atual da van
     Vector2 position;
 
@@ -16,14 +24,29 @@ private:
     float width;
     float height;
 
+    // Guarda a última direção da van
+    Direction direction;
+
+    // Spritesheet dos veículos
+    Texture2D vanTexture;
+
+    // Parte do spritesheet onde está a van branca
+    Rectangle vanSource;
+
 public:
     // Define os valores iniciais do jogador
     Player();
 
+    // Carrega o spritesheet da van
+    void loadAssets();
+
+    // Libera o spritesheet da memória
+    void unloadAssets();
+
     // Atualiza o movimento e verifica as colisões com o mapa
     void update(const Map& map);
 
-    // Desenha o jogador no mapa
+    // Desenha a van no mapa
     void draw();
 
     // Faz a van voltar para sua posição inicial
