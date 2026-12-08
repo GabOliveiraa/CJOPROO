@@ -1,0 +1,18 @@
+# ======== BUILD ========
+
+build/
+
+# ======== ARQUIVOS COMPILADOS ========
+
+*.exe
+*.o
+*.obj
+
+# ======== SISTEMA ========
+
+.DS_Store
+Thumbs.db
+# ======== FERRAMENTAS / EDITOR ========
+.vscode/
+.cache/
+compile_commands.json
